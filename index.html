@@ -13,9 +13,44 @@
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <!-- shared drawings: butterfly wing, body, sparkle -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-up" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#E2D8FF"/>
+        <stop offset=".45" stop-color="#F4B6C8"/>
+        <stop offset="1" stop-color="#B8325E"/>
+      </linearGradient>
+      <linearGradient id="g-low" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#C9B8F0"/>
+        <stop offset="1" stop-color="#D14D72"/>
+      </linearGradient>
+      <symbol id="bf-wing" viewBox="0 0 50 60">
+        <path d="M50 28C41 7 15-2 6 7c-6 8 2 25 20 27 10 1 19-2 24-4z" fill="url(#g-up)" stroke="#3B1F33" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M50 32c-10 2-31 6-35 17-3 8 8 11 18 5 8-6 13-14 17-20z" fill="url(#g-low)" stroke="#3B1F33" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M48 29C38 20 26 16 14 15M47 33C38 38 30 42 24 49" fill="none" stroke="#3B1F33" stroke-opacity=".25" stroke-width=".8"/>
+        <circle cx="15" cy="13" r="3.2" fill="#fff" opacity=".85"/>
+        <circle cx="24" cy="9" r="1.8" fill="#fff" opacity=".7"/>
+        <circle cx="24" cy="48" r="2.2" fill="#fff" opacity=".75"/>
+      </symbol>
+      <symbol id="bf-body" viewBox="0 0 12 44">
+        <path d="M6 13C5 7 3 3 1.2 1.2M6 13C7 7 9 3 10.8 1.2" fill="none" stroke="#3B1F33" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="1.2" cy="1.2" r="1.2" fill="#3B1F33"/>
+        <circle cx="10.8" cy="1.2" r="1.2" fill="#3B1F33"/>
+        <circle cx="6" cy="14" r="2.6" fill="#3B1F33"/>
+        <ellipse cx="6" cy="28" rx="2.3" ry="12" fill="#3B1F33"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 16 16">
+        <path d="M8 0C8.8 5.6 10.4 7.2 16 8 10.4 8.8 8.8 10.4 8 16 7.2 10.4 5.6 8.8 0 8 5.6 7.2 7.2 5.6 8 0z"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#work">Skip to work</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="topbar wrap">
     <a class="wordmark" href="#top" aria-label="Shahd Elsayed, back to top">
@@ -28,11 +63,17 @@
   <main>
     <!-- HERO -->
     <section class="hero canvas" id="top">
+      <span class="blob blob-a" aria-hidden="true"></span>
+      <span class="blob blob-b" aria-hidden="true"></span>
+
       <div class="wrap hero-grid">
         <div class="hero-text">
           <p class="hello">Hi, I'm</p>
           <h1 class="hero-name">Shahd Elsayed</h1>
-          <p class="hero-role">UI/UX & product designer</p>
+          <p class="hero-role">
+            <span class="sr-only">UI/UX & product designer</span>
+            <span class="typed" aria-hidden="true" data-phrases='["UI/UX designer","Product designer","UX researcher"]'>UI/UX designer</span><span class="caret" aria-hidden="true"></span>
+          </p>
           <p class="hero-intro">I design user-centered digital products, from understanding what people need to high-fidelity interfaces and interactive prototypes that feel easy to use.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#work">See my work</a>
@@ -41,6 +82,11 @@
         </div>
 
         <figure class="hero-figure">
+          <svg class="twinkle tw-1" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="twinkle tw-2" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="twinkle tw-3" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="twinkle tw-4" aria-hidden="true"><use href="#star"/></svg>
+
           <div class="frame is-selected hero-frame">
             <span class="frame-name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>shahd.jpg</span>
             <div class="frame-box">
@@ -62,8 +108,32 @@
       </div>
     </section>
 
+    <!-- RIBBONS -->
+    <div class="ribbons" aria-hidden="true">
+      <div class="ribbon ribbon-b">
+        <div class="ribbon-track">
+          <span>Mobile apps</span><svg><use href="#star"/></svg>
+          <span>Web dashboards</span><svg><use href="#star"/></svg>
+          <span>Arabic interfaces</span><svg><use href="#star"/></svg>
+          <span>User flows</span><svg><use href="#star"/></svg>
+          <span>Wireframes</span><svg><use href="#star"/></svg>
+          <span>High-fidelity design</span><svg><use href="#star"/></svg>
+        </div>
+      </div>
+      <div class="ribbon ribbon-a">
+        <div class="ribbon-track">
+          <span>UX research</span><svg><use href="#star"/></svg>
+          <span>UI design</span><svg><use href="#star"/></svg>
+          <span>Interactive prototyping</span><svg><use href="#star"/></svg>
+          <span>Design systems</span><svg><use href="#star"/></svg>
+          <span>Usability testing</span><svg><use href="#star"/></svg>
+          <span>UX writing</span><svg><use href="#star"/></svg>
+        </div>
+      </div>
+    </div>
+
     <!-- WORK -->
-    <section class="section" id="work">
+    <section class="section section-work" id="work">
       <div class="wrap">
         <header class="section-head">
           <h2>Selected work</h2>
@@ -76,6 +146,7 @@
             <span class="frame-box">
               <img src="assets/fakka.jpg" alt="Fakka ERP shown on a laptop dashboard and a phone sales screen" width="1280" height="1001" loading="lazy">
               <span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span>
+              <span class="view-pill" aria-hidden="true">Open case study</span>
             </span>
           </a>
           <div class="project-info">
@@ -106,6 +177,7 @@
             <span class="frame-box">
               <img src="assets/mahwar.jpg" alt="Mahwar app splash screen on a phone held in a hand" width="1280" height="820" loading="lazy">
               <span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span>
+              <span class="view-pill" aria-hidden="true">Open case study</span>
             </span>
           </a>
           <div class="project-info">
@@ -217,10 +289,11 @@
       <div class="wrap">
         <header class="section-head">
           <h2>Skills</h2>
-          <p>Sorted the way I sort research notes: into an affinity map of sticky notes.</p>
+          <p>Sorted the way I sort research notes: into an affinity map of sticky notes.<span class="drag-hint"> Go ahead, drag them around.</span></p>
         </header>
 
         <div class="board canvas">
+          <button class="tidy-btn" type="button" hidden>Tidy up</button>
           <div class="cluster c-ux">
             <h3 class="cluster-name">UX design</h3>
             <ul class="stickies">
@@ -280,6 +353,10 @@
         <header class="section-head">
           <h2>How I work</h2>
           <p>Every project follows the same flow. When testing shows something to improve, the last step sends me back into it.</p>
+          <button class="play-btn" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+            <span>Play the flow</span>
+          </button>
         </header>
 
         <ol class="flow">
@@ -313,6 +390,18 @@
           <li><a href="https://www.behance.net/shahdelsayed30" target="_blank" rel="noopener"><span>Behance</span><small>shahdelsayed30</small></a></li>
           <li><a href="tel:+201210773905"><span>Phone</span><small dir="ltr">+20 121 077 3905</small></a></li>
         </ul>
+
+        <div class="badge" aria-hidden="true">
+          <svg class="badge-ring" viewBox="0 0 200 200">
+            <defs><path id="ring-path" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+            <text><textPath href="#ring-path" textLength="488" lengthAdjust="spacing">Open to new opportunities ✦ Freelance ✦ Collaborations ✦</textPath></text>
+          </svg>
+          <div class="bf bf-mini">
+            <svg class="wing wing-l" viewBox="0 0 50 60"><use href="#bf-wing" width="50" height="60"/></svg>
+            <svg class="wing wing-r" viewBox="0 0 50 60"><use href="#bf-wing" width="50" height="60" transform="translate(50 0) scale(-1 1)"/></svg>
+            <svg class="bf-body" viewBox="0 0 12 44"><use href="#bf-body" width="12" height="44"/></svg>
+          </div>
+        </div>
       </div>
       <footer class="footer wrap">
         <p>© <span id="year">2026</span> Shahd Elsayed</p>
@@ -322,12 +411,22 @@
   </main>
 
   <nav class="toolbar" aria-label="Sections">
+    <span class="toolbar-pill" aria-hidden="true"></span>
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#process">Process</a>
     <a href="#contact">Contact</a>
   </nav>
+
+  <!-- the butterfly that follows the mouse -->
+  <div class="butterfly" aria-hidden="true" hidden>
+    <div class="bf">
+      <svg class="wing wing-l" viewBox="0 0 50 60"><use href="#bf-wing" width="50" height="60"/></svg>
+      <svg class="wing wing-r" viewBox="0 0 50 60"><use href="#bf-wing" width="50" height="60" transform="translate(50 0) scale(-1 1)"/></svg>
+      <svg class="bf-body" viewBox="0 0 12 44"><use href="#bf-body" width="12" height="44"/></svg>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
